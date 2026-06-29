@@ -1,0 +1,7 @@
+node_modules/
+website/node_modules/
+website/temporary screenshots/
+.tmp/
+.env
+*.log
+token.json

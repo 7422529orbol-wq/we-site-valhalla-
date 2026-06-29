@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valhalla Republic of Fitness — Centro de Alto Rendimiento · Oruro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/valhalla.css" />
+  <style>
+    /* ── RESET & TOKENS ── */
+    :root {
+      --gold: #F5A623;
+      --gold-dark: #D4880A;
+      --void: #0A0A0A;
+      --void-2: #141414;
+      --white: #fff;
+    }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    .hero2 {
+      background: var(--void);
+      min-height: 100vh;
+      padding-top: 72px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+
+    /* diagonal gold shape — top-right */
+    .hero2::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 0 420px 420px 0;
+      border-color: transparent var(--gold) transparent transparent;
+      opacity: 0.9;
+      z-index: 0;
+    }
+    /* smaller inner triangle */
+    .hero2::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 0 220px 220px 0;
+      border-color: transparent var(--void) transparent transparent;
+      z-index: 1;
+    }
+
+    .hero2-left {
+      position: relative;
+      z-index: 2;
+      padding: 80px 48px 80px 64px;
+    }
+    .hero2-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .hero2-eyebrow::before { content:''; display:block; width:28px; height:1px; background:var(--gold); }
+
+    .hero2-h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(60px, 7vw, 108px);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 28px;
+    }
+    .hero2-h1 span { color: var(--gold); }
+
+    .hero2-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.75;
+      max-width: 400px;
+      margin-bottom: 40px;
+    }
+
+    .hero2-right {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      height: 100%;
+      min-height: 560px;
+    }
+    .hero2-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      position: absolute;
+      inset: 0;
+      /* cutout effect */
+      -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 40%, transparent 100%);
+      mask-image: linear-gradient(to left, rgba(0,0,0,1) 40%, transparent 100%);
+    }
+
+    /* diagonal gold accent bottom-left of hero */
+    .hero2-accent {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 160px 0 0 160px;
+      border-color: transparent transparent transparent var(--gold);
+      z-index: 1;
+    }
+
+    /* ══════════════════════════════
+       SERVICES 2×2
+    ══════════════════════════════ */
+    .services2 {
+      background: var(--void-2);
+      padding: 0;
+    }
+    .services2-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .svc-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 36px 32px;
+      cursor: default;
+    }
+    .svc-card__bg {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease;
+      filter: brightness(0.4) saturate(0.7);
+    }
+    .svc-card:hover .svc-card__bg { transform: scale(1.05); filter: brightness(0.5) saturate(0.9); }
+    .svc-card__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+    }
+    /* gold top-right accent triangle on card */
+    .svc-card__accent {
+      position: absolute;
+      top: 0; right: 0;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 0 80px 80px 0;
+      border-color: transparent var(--gold) transparent transparent;
+      opacity: 0.85;
+      transition: opacity 0.3s;
+    }
+    .svc-card:hover .svc-card__accent { opacity: 1; }
+    .svc-card__body { position: relative; z-index: 2; }
+    .svc-card__title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .svc-card__desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.58);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      max-width: 340px;
+    }
+    .svc-card__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 22px;
+      background: var(--gold);
+      color: #000;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .svc-card__btn:hover { background: var(--gold-dark); }
+
+    /* ══════════════════════════════
+       PROGRAMS HEADING
+    ══════════════════════════════ */
+    .programs-heading {
+      background: var(--white);
+      padding: 80px 48px 48px;
+      text-align: center;
+    }
+    .programs-heading h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: var(--void);
+      margin-bottom: 16px;
+    }
+    .programs-heading p {
+      font-size: 15px;
+      color: #777;
+      font-style: italic;
+      line-height: 1.7;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ══════════════════════════════
+       SPORTS 3-COL
+    ══════════════════════════════ */
+    .sports3 {
+      background: var(--white);
+      padding: 0 48px 80px;
+    }
+    .sports3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .sport3-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .sport3-card__img-wrap {
+      width: 100%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      margin-bottom: 20px;
+      background: #f0f0f0;
+      position: relative;
+    }
+    .sport3-card__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .sport3-card:hover .sport3-card__img { transform: scale(1.05); }
+    .sport3-card__img-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(to top, rgba(10,10,10,0.5), transparent);
+    }
+    .sport3-card__label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--void);
+      margin-bottom: 14px;
+    }
+    .sport3-card__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 28px;
+      background: var(--gold);
+      color: #000;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .sport3-card__btn:hover { background: var(--gold-dark); }
+
+    /* ══════════════════════════════
+       FEATURE SPLIT A — text left, image right
+    ══════════════════════════════ */
+    .feature-a {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 500px;
+    }
+    .feature-a__text {
+      padding: 80px 64px 80px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .feature-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .feature-h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(36px, 4vw, 58px);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+      color: var(--void);
+      margin-bottom: 24px;
+    }
+    .feature-h2 span { color: var(--gold); }
+    .feature-p {
+      font-size: 15px;
+      color: #555;
+      line-height: 1.78;
+      margin-bottom: 16px;
+    }
+    .feature-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      background: var(--gold);
+      color: #000;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 16px;
+      width: fit-content;
+      transition: background 0.2s;
+    }
+    .feature-btn:hover { background: var(--gold-dark); }
+
+    .feature-a__img {
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-a__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    /* ══════════════════════════════
+       FEATURE SPLIT B — image left, text right (dark)
+    ══════════════════════════════ */
+    .feature-b {
+      background: var(--void);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 500px;
+    }
+    .feature-b__img {
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-b__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.75) saturate(0.85);
+    }
+    /* diagonal gold shape on B */
+    .feature-b__img::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 0 120px 240px 0;
+      border-color: transparent var(--gold) transparent transparent;
+      opacity: 0.75;
+    }
+    .feature-b__text {
+      padding: 80px 80px 80px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .feature-b__text .feature-eyebrow { color: var(--gold); }
+    .feature-b__text .feature-h2 { color: var(--white); }
+    .feature-b__text .feature-h2 span { color: var(--gold); }
+    .feature-b__text .feature-p { color: rgba(255,255,255,0.62); }
+    .feature-b__text .feature-btn { background: var(--gold); color: #000; }
+    .feature-b__text .feature-btn:hover { background: var(--gold-dark); }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 900px) {
+      .hero2 { grid-template-columns: 1fr; min-height: auto; }
+      .hero2-right { min-height: 55vw; }
+      .hero2-left { padding: 48px 24px; }
+      .services2-grid { grid-template-columns: 1fr; }
+      .svc-card { min-height: 260px; }
+      .programs-heading { padding: 56px 24px 36px; }
+      .sports3 { padding: 0 24px 56px; }
+      .sports3-grid { grid-template-columns: 1fr; gap: 32px; }
+      .sport3-card__img-wrap { aspect-ratio: 16/9; }
+      .feature-a, .feature-b { grid-template-columns: 1fr; }
+      .feature-a__img, .feature-b__img { min-height: 260px; }
+      .feature-a__text, .feature-b__text { padding: 48px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" role="navigation" aria-label="Navegación principal">
+    <a href="index.html" class="nav-logo" aria-label="Valhalla Republic of Fitness — Inicio">
+      <img src="brand_assets/logo.png" alt="Valhalla Republic of Fitness" />
+    </a>
+    <div class="nav-links">
+      <a href="blog/index.html" class="nav-link">Artículos</a>
+      <a href="blog/index.html" class="nav-link">Deportes</a>
+      <a href="blog/index.html#lesiones" class="nav-link">Lesiones</a>
+      <a href="blog/index.html#rehabilitacion" class="nav-link">Rehabilitación</a>
+      <a href="reserva/index.html" class="btn-primary" style="padding:10px 22px;font-size:13px;">Reserva tu lugar</a>
+    </div>
+  </nav>
+
+  <!-- ① HERO -->
+  <section class="hero2" aria-label="Sección principal">
+    <div class="hero2-accent" aria-hidden="true"></div>
+
+    <div class="hero2-left">
+      <p class="hero2-eyebrow">Valhalla Republic of Fitness</p>
+      <h1 class="hero2-h1">
+        Entrena como<br>
+        atleta. Vive<br>
+        <span>como atleta.</span>
+      </h1>
+      <p class="hero2-sub">
+        El alto rendimiento no es solo lo que haces en el gym. Es cómo te recuperas, cómo comes y cómo descansas. Aprende a hacer las tres cosas bien.
+      </p>
+      <a href="reserva/index.html" class="btn-primary">Quiero empezar →</a>
+    </div>
+
+    <div class="hero2-right" aria-hidden="true">
+      <img class="hero2-img" src="assets/images/hero-home.jpg" alt="Atleta Valhalla" />
+    </div>
+  </section>
+
+  <!-- ② SERVICES 2×2 -->
+  <section class="services2" aria-label="Nuestros servicios">
+    <div class="services2-grid">
+
+      <div class="svc-card">
+        <img class="svc-card__bg" src="assets/images/hero-futbol.jpg" alt="" />
+        <div class="svc-card__overlay"></div>
+        <div class="svc-card__accent" aria-hidden="true"></div>
+        <div class="svc-card__body">
+          <h3 class="svc-card__title">Evaluación Física</h3>
+          <p class="svc-card__desc">La mayoría empieza a entrenar sin saber desde dónde parte. Una evaluación honesta te ahorra meses de trabajo en la dirección equivocada.</p>
+          <a href="reserva/index.html" class="svc-card__btn">Ver más</a>
+        </div>
+      </div>
+
+      <div class="svc-card">
+        <img class="svc-card__bg" src="assets/images/hero-basquet.jpg" alt="" />
+        <div class="svc-card__overlay"></div>
+        <div class="svc-card__accent" aria-hidden="true"></div>
+        <div class="svc-card__body">
+          <h3 class="svc-card__title">Alto Rendimiento</h3>
+          <p class="svc-card__desc">Si entrenas seguido pero los resultados no avanzan, el problema no es la dedicación. Es el sistema. Trabajamos con metodología de atletas de élite, adaptada a tu nivel.</p>
+          <a href="reserva/index.html" class="svc-card__btn">Ver más</a>
+        </div>
+      </div>
+
+      <div class="svc-card">
+        <img class="svc-card__bg" src="assets/images/rehab-futbol.jpg" alt="" />
+        <div class="svc-card__overlay"></div>
+        <div class="svc-card__accent" aria-hidden="true"></div>
+        <div class="svc-card__body">
+          <h3 class="svc-card__title">Rehabilitación</h3>
+          <p class="svc-card__desc">Una lesión mal atendida se convierte en una lesión recurrente. Nuestros protocolos te regresan al deporte — más fuerte de lo que saliste.</p>
+          <a href="blog/futbol.html" class="svc-card__btn">Ver más</a>
+        </div>
+      </div>
+
+      <div class="svc-card">
+        <img class="svc-card__bg" src="assets/images/voley-mujer.jpg" alt="" />
+        <div class="svc-card__overlay"></div>
+        <div class="svc-card__accent" aria-hidden="true"></div>
+        <div class="svc-card__body">
+          <h3 class="svc-card__title">Nutrición Deportiva</h3>
+          <p class="svc-card__desc">El entrenamiento es el estímulo. La nutrición es la respuesta. Sin alimentación adecuada, tu cuerpo no tiene con qué adaptarse — y los resultados no aparecen.</p>
+          <a href="reserva/index.html" class="svc-card__btn">Ver más</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ③ PROGRAMS HEADING -->
+  <div class="programs-heading">
+    <h2>Para tu deporte, en específico</h2>
+    <p>Cada deporte tiene sus lesiones, sus demandas y sus patrones de movimiento. Conoce lo que necesitas para rendir mejor y mantenerte sin lesiones.</p>
+  </div>
+
+  <!-- ④ SPORTS 3-COL -->
+  <section class="sports3" aria-label="Disciplinas deportivas">
+    <div class="sports3-grid">
+
+      <div class="sport3-card">
+        <div class="sport3-card__img-wrap">
+          <img class="sport3-card__img" src="assets/images/hero-futbol.jpg" alt="Fútbol" />
+        </div>
+        <p class="sport3-card__label">Fútbol</p>
+        <a href="blog/futbol.html" class="sport3-card__btn">Ver artículos</a>
+      </div>
+
+      <div class="sport3-card">
+        <div class="sport3-card__img-wrap">
+          <img class="sport3-card__img" src="assets/images/hero-basquet.jpg" alt="Básquetbol" />
+        </div>
+        <p class="sport3-card__label">Básquetbol</p>
+        <a href="blog/basquet.html" class="sport3-card__btn">Ver artículos</a>
+      </div>
+
+      <div class="sport3-card">
+        <div class="sport3-card__img-wrap">
+          <img class="sport3-card__img" src="assets/images/hero-voley.jpg" alt="Vóley" />
+        </div>
+        <p class="sport3-card__label">Vóley</p>
+        <a href="blog/voley.html" class="sport3-card__btn">Ver artículos</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑤ FEATURE A — altitud, texto izq, imagen der (fondo blanco) -->
+  <section class="feature-a">
+    <div class="feature-a__text">
+      <p class="feature-eyebrow">Nuestra visión</p>
+      <h2 class="feature-h2">
+        El entrenamiento<br>
+        no es un destino.<br>
+        <span>Es un estilo de vida.</span>
+      </h2>
+      <p class="feature-p">
+        Los atletas de alto rendimiento no son especiales porque tienen talento. Son especiales porque construyeron hábitos que los demás no tienen: entrenan con método, comen con intención y descansan con propósito.
+      </p>
+      <p class="feature-p">
+        Eso es lo que enseñamos en Valhalla. No importa si estás en tu primer mes o si llevas años compitiendo — las herramientas son las mismas. Lo que cambia es cómo las aplicas.
+      </p>
+      <a href="reserva/index.html" class="feature-btn">Conoce el boletín →</a>
+    </div>
+    <div class="feature-a__img">
+      <img src="assets/images/voley-hombre.jpg" alt="Atleta Valhalla" />
+    </div>
+  </section>
+
+  <!-- ⑥ FEATURE B — imagen izq, texto der (fondo oscuro) -->
+  <section class="feature-b">
+    <div class="feature-b__img">
+      <img src="assets/images/voley-mujer.jpg" alt="Atleta Valhalla" />
+    </div>
+    <div class="feature-b__text">
+      <p class="feature-eyebrow">Sin contratos. Sin presión.</p>
+      <h2 class="feature-h2">
+        Empieza leyendo.<br>
+        <span>Mejora entrenando.</span>
+      </h2>
+      <p class="feature-p">
+        El boletín mensual de Valhalla no es contenido genérico. Son protocolos reales, guías de nutrición aplicables y videos de recuperación — todo específico para tu deporte y tu nivel.
+      </p>
+      <p class="feature-p">
+        Un mes a la vez. Si te sirve, sigues. Si no, cancelas. Sin letra pequeña.
+      </p>
+      <a href="reserva/index.html" class="feature-btn">Quiero acceso — Bs. 39/mes →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="brand_assets/logo.png" alt="Valhalla Republic of Fitness" />
+        <p class="footer__tagline">Centro de alto rendimiento deportivo en Oruro, Bolivia. Para atletas que quieren demostrar que son capaces de más.</p>
+      </div>
+      <div>
+        <p class="footer__heading">Artículos</p>
+        <ul class="footer__links">
+          <li><a href="blog/futbol.html">Fútbol</a></li>
+          <li><a href="blog/voley.html">Vóley</a></li>
+          <li><a href="blog/basquet.html">Básquetbol</a></li>
+          <li><a href="blog/natacion.html">Natación</a></li>
+          <li><a href="blog/tenis.html">Tenis</a></li>
+          <li><a href="blog/atletismo.html">Atletismo</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__heading">Centro</p>
+        <ul class="footer__links">
+          <li><a href="reserva/index.html">Reserva tu lugar</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#vision">Nuestra visión</a></li>
+          <li><a href="#">Oruro, Bolivia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 Valhalla Republic of Fitness. Oruro, Bolivia.</p>
+      <p class="footer__est">Est. MMXXV</p>
+    </div>
+  </footer>
+
+</body>
+</html>

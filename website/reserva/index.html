@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reserva tu lugar — Valhalla Republic of Fitness</title>
+  <meta name="description" content="Accede al boletín mensual de Valhalla por Bs. 39. Protocolos de alto rendimiento, videos y seguimiento para deportistas en Oruro." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          gold: { DEFAULT: '#F5A623', dark: '#D4880A' },
+          void: { DEFAULT: '#0A0A0A', elevated: '#141414', floating: '#1E1E1E' },
+        },
+        fontFamily: {
+          display: ['Barlow Condensed', 'Impact', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+        },
+      }}
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/valhalla.css" />
+  <style>
+    /* RESERVA PAGE */
+
+    .reserva-layout {
+      padding-top: var(--nav-height);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    /* LEFT — copy */
+    .reserva-left {
+      background: var(--void);
+      padding: 80px 64px 80px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .reserva-left::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 0% 60%, rgba(245,166,35,0.07) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 10%, rgba(245,166,35,0.04) 0%, transparent 45%);
+      pointer-events: none;
+    }
+    .reserva-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #F5A623;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .reserva-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: #F5A623;
+    }
+    .reserva-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(64px, 7vw, 110px);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 32px;
+    }
+    .reserva-headline em {
+      color: #F5A623;
+      font-style: normal;
+    }
+    .reserva-sub {
+      font-size: 17px;
+      color: rgba(255,255,255,0.62);
+      line-height: 1.75;
+      max-width: 420px;
+      margin-bottom: 48px;
+    }
+
+    /* INCLUDES LIST */
+    .includes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 48px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .includes-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .includes-list__icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(245,166,35,0.1);
+      border: 1px solid rgba(245,166,35,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      color: #F5A623;
+      letter-spacing: 0;
+    }
+    .includes-list__text strong {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #fff;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .includes-list__text span {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.5;
+    }
+
+    .no-contract {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.38);
+      letter-spacing: 0.04em;
+    }
+    .no-contract::before {
+      content: '✓';
+      color: #F5A623;
+      font-weight: 700;
+    }
+
+    /* RIGHT — form + price */
+    .reserva-right {
+      background: var(--void-elevated);
+      border-left: 1px solid rgba(245,166,35,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 80px 48px 80px 64px;
+      position: relative;
+    }
+
+    /* PRICE MONUMENT */
+    .price-monument {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-bottom: 40px;
+    }
+    .price-monument__label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(245,166,35,0.45);
+      margin-bottom: 4px;
+    }
+    .price-monument__row {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      line-height: 1;
+    }
+    .price-currency {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: rgba(245,166,35,0.6);
+      letter-spacing: 0.01em;
+      padding-bottom: 10px;
+    }
+    .price-number {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(120px, 14vw, 180px);
+      font-weight: 900;
+      color: #F5A623;
+      letter-spacing: -0.04em;
+      line-height: 0.85;
+    }
+    .price-period {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      padding-bottom: 12px;
+    }
+
+    /* FORM */
+    .reserva-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+    .form-input,
+    .form-select {
+      background: var(--void-floating);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      padding: 13px 16px;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.25); }
+    .form-input:focus,
+    .form-select:focus { border-color: #F5A623; }
+    .form-input:focus-visible,
+    .form-select:focus-visible { outline: 2px solid rgba(245,166,35,0.4); outline-offset: 2px; }
+
+    .form-select-wrap {
+      position: relative;
+    }
+    .form-select-wrap::after {
+      content: '▾';
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255,255,255,0.3);
+      pointer-events: none;
+      font-size: 12px;
+    }
+    .form-select option { background: #1E1E1E; color: #fff; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .btn-reserva {
+      width: 100%;
+      padding: 16px 28px;
+      background: #F5A623;
+      color: #000;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-reserva:hover { background: #D4880A; transform: translateY(-1px); }
+    .btn-reserva:active { transform: translateY(0); }
+    .btn-reserva:focus-visible { outline: 2px solid #F5A623; outline-offset: 3px; }
+
+    .form-disclaimer {
+      font-size: 12px;
+      color: rgba(255,255,255,0.28);
+      line-height: 1.6;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .form-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .form-divider::before,
+    .form-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.07);
+    }
+    .form-divider span {
+      font-size: 11px;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .btn-whatsapp {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 28px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.55);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 12px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-whatsapp:hover {
+      border-color: #25D366;
+      color: #25D366;
+    }
+    .btn-whatsapp:focus-visible {
+      outline: 2px solid rgba(37,211,102,0.5);
+      outline-offset: 3px;
+    }
+
+    /* SUCCESS STATE */
+    .success-state {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 0;
+    }
+    .success-state.visible { display: flex; }
+    .success-icon {
+      font-size: 48px;
+      margin-bottom: 24px;
+    }
+    .success-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .success-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.65;
+      max-width: 320px;
+    }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      .reserva-layout {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .reserva-left {
+        padding: 64px 24px 48px;
+      }
+      .reserva-right {
+        border-left: none;
+        border-top: 1px solid rgba(245,166,35,0.08);
+        padding: 48px 24px 64px;
+      }
+      .price-number {
+        font-size: 96px;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" role="navigation" aria-label="Navegación principal">
+    <a href="../index.html" class="nav-logo" aria-label="Valhalla Republic of Fitness — Inicio">
+      <img src="../brand_assets/logo.png" alt="Valhalla Republic of Fitness" />
+    </a>
+    <div class="nav-links">
+      <a href="../blog/index.html" class="nav-link">Artículos</a>
+      <a href="../blog/index.html" class="nav-link">Deportes</a>
+      <a href="../blog/index.html#lesiones" class="nav-link">Lesiones</a>
+      <a href="../blog/index.html#rehabilitacion" class="nav-link">Rehabilitación</a>
+      <a href="index.html" class="btn-primary" style="padding:10px 22px;font-size:13px;">Reserva tu lugar</a>
+    </div>
+  </nav>
+
+  <!-- MAIN LAYOUT -->
+  <main class="reserva-layout">
+
+    <!-- LEFT: COPY -->
+    <div class="reserva-left">
+      <p class="reserva-eyebrow">Únete a Valhalla</p>
+      <h1 class="reserva-headline">
+        Tu mejor<br>
+        nivel<br>
+        <em>empieza hoy</em>
+      </h1>
+      <p class="reserva-sub">
+        Protocolos de entrenamiento, nutrición y recuperación diseñados para atletas que compiten a 3.706 m.s.n.m. Un boletín mensual que realmente cambia cómo te preparas.
+      </p>
+
+      <ul class="includes-list" aria-label="Qué incluye">
+        <li>
+          <div class="includes-list__icon" aria-hidden="true">01</div>
+          <div class="includes-list__text">
+            <strong>Protocolos completos</strong>
+            <span>Rutinas de fuerza, potencia y resistencia específicas para tu deporte.</span>
+          </div>
+        </li>
+        <li>
+          <div class="includes-list__icon" aria-hidden="true">02</div>
+          <div class="includes-list__text">
+            <strong>Videos explicativos</strong>
+            <span>Técnica, ejercicios de rehabilitación y prevención en formato visual.</span>
+          </div>
+        </li>
+        <li>
+          <div class="includes-list__icon" aria-hidden="true">03</div>
+          <div class="includes-list__text">
+            <strong>Seguimiento mensual</strong>
+            <span>Contenido adaptado a las demandas reales de entrenar en altura.</span>
+          </div>
+        </li>
+      </ul>
+
+      <p class="no-contract">Sin contratos. Cancela cuando quieras.</p>
+    </div>
+
+    <!-- RIGHT: FORM -->
+    <div class="reserva-right">
+
+      <!-- PRECIO -->
+      <div class="price-monument" aria-label="Precio: Bs. 39 por mes">
+        <span class="price-monument__label" aria-hidden="true">Precio mensual</span>
+        <div class="price-monument__row">
+          <span class="price-currency" aria-hidden="true">Bs.</span>
+          <span class="price-number" aria-hidden="true">39</span>
+          <span class="price-period" aria-hidden="true">/ mes</span>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <form class="reserva-form" id="reservaForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="nombre">Nombre</label>
+            <input class="form-input" type="text" id="nombre" name="nombre" placeholder="Tu nombre" required autocomplete="given-name" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="apellido">Apellido</label>
+            <input class="form-input" type="text" id="apellido" name="apellido" placeholder="Tu apellido" autocomplete="family-name" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="whatsapp">WhatsApp</label>
+          <input class="form-input" type="tel" id="whatsapp" name="whatsapp" placeholder="+591 7X XXX XXX" required autocomplete="tel" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="deporte">Deporte principal</label>
+          <div class="form-select-wrap">
+            <select class="form-select" id="deporte" name="deporte" required>
+              <option value="" disabled selected>Selecciona tu deporte</option>
+              <option value="Fútbol">Fútbol</option>
+              <option value="Básquetbol">Básquetbol</option>
+              <option value="Vóley">Vóley</option>
+              <option value="Natación">Natación</option>
+              <option value="Atletismo">Atletismo</option>
+              <option value="Tenis">Tenis</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-reserva">
+          Reservar mi lugar →
+        </button>
+
+        <p class="form-disclaimer">
+          Al enviar te contactamos por WhatsApp para confirmar tu acceso.
+        </p>
+
+        <div class="form-divider">
+          <span>o</span>
+        </div>
+
+        <a href="https://wa.me/59170000000" target="_blank" rel="noopener" class="btn-whatsapp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Escríbenos directamente
+        </a>
+      </form>
+
+      <!-- SUCCESS -->
+      <div class="success-state" id="successState" role="alert" aria-live="polite">
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <p class="success-title">¡Listo, atleta!</p>
+        <p class="success-sub">Te abrimos WhatsApp. Confirma tu lugar y en 24 h tienes acceso completo.</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="../brand_assets/logo.png" alt="Valhalla Republic of Fitness" />
+        <p class="footer__tagline">Centro de alto rendimiento deportivo en Oruro, Bolivia. Para atletas que quieren demostrar que son capaces de más.</p>
+      </div>
+      <div>
+        <p class="footer__heading">Artículos</p>
+        <ul class="footer__links">
+          <li><a href="../blog/futbol.html">Fútbol</a></li>
+          <li><a href="../blog/voley.html">Vóley</a></li>
+          <li><a href="../blog/basquet.html">Básquetbol</a></li>
+          <li><a href="../blog/natacion.html">Natación</a></li>
+          <li><a href="../blog/tenis.html">Tenis</a></li>
+          <li><a href="../blog/atletismo.html">Atletismo</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__heading">Centro</p>
+        <ul class="footer__links">
+          <li><a href="index.html">Reserva tu lugar</a></li>
+          <li><a href="../index.html#servicios">Servicios</a></li>
+          <li><a href="../index.html#vision">Nuestra visión</a></li>
+          <li><a href="../index.html">Oruro, Bolivia</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 Valhalla Republic of Fitness. Oruro, Bolivia.</p>
+      <p class="footer__est">Est. MMXXV</p>
+    </div>
+  </footer>
+
+  <script>
+    // COMPLETAR: reemplazar con número real de Valhalla
+    const WHATSAPP_NUMBER = '59170000000';
+
+    document.getElementById('reservaForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const nombre   = document.getElementById('nombre').value.trim();
+      const apellido = document.getElementById('apellido').value.trim();
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+      const deporte  = document.getElementById('deporte').value;
+
+      if (!nombre || !whatsapp || !deporte) {
+        const firstEmpty = !nombre
+          ? document.getElementById('nombre')
+          : !whatsapp
+            ? document.getElementById('whatsapp')
+            : document.getElementById('deporte');
+        firstEmpty.focus();
+        firstEmpty.style.borderColor = '#F5A623';
+        setTimeout(() => { firstEmpty.style.borderColor = ''; }, 2000);
+        return;
+      }
+
+      const nombreCompleto = apellido ? `${nombre} ${apellido}` : nombre;
+      const msg = encodeURIComponent(
+        `Hola Valhalla 👋 Quiero reservar mi lugar en el boletín mensual.\n\n` +
+        `Nombre: ${nombreCompleto}\n` +
+        `Deporte: ${deporte}\n` +
+        `WhatsApp: ${whatsapp}\n\n` +
+        `¿Cómo procedo con el pago de Bs. 39?`
+      );
+
+      // Show success state
+      document.getElementById('reservaForm').style.display = 'none';
+      document.getElementById('successState').classList.add('visible');
+
+      // Open WhatsApp
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+    });
+  </script>
+
+</body>
+</html>

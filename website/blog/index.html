@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deportes — Valhalla Republic of Fitness</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { gold: { DEFAULT: '#F5A623', dark: '#D4880A' }, void: { DEFAULT: '#0A0A0A', elevated: '#141414', floating: '#1E1E1E' } },
+        fontFamily: { display: ['Barlow Condensed', 'Impact', 'sans-serif'], body: ['Inter', 'sans-serif'] },
+      }}
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/valhalla.css" />
+  <style>
+    .page-hero {
+      padding: calc(var(--nav-height) + 80px) 48px 80px;
+      max-width: 1280px; margin: 0 auto;
+    }
+    .page-eyebrow {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.22em;
+      text-transform: uppercase; color: #F5A623;
+      display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+    }
+    .page-eyebrow::before { content:''; display:block; width:28px; height:1px; background:#F5A623; }
+    .page-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(56px, 7vw, 100px); font-weight: 900;
+      text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.92;
+      color: #fff; margin-bottom: 28px;
+    }
+    .page-title span { color: #F5A623; }
+    .page-sub { font-size: 17px; color: rgba(255,255,255,0.6); line-height: 1.7; max-width: 560px; }
+
+    /* SPORT GRID */
+    .sports-section { padding: 0 48px 120px; max-width: 1280px; margin: 0 auto; }
+    .sports-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    }
+    .sport-card {
+      position: relative; overflow: hidden; display: block;
+      aspect-ratio: 3/4; background: #141414;
+    }
+    .sport-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+      filter: brightness(0.55) saturate(0.8);
+    }
+    .sport-card:hover img { transform: scale(1.06); filter: brightness(0.65) saturate(1); }
+    .sport-card__overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.2) 55%, transparent 100%);
+    }
+    .sport-card__content {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 32px 28px;
+    }
+    .sport-card__tag {
+      display: inline-block; padding: 3px 10px; margin-bottom: 12px;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: #F5A623; border: 1px solid rgba(245,166,35,0.5);
+    }
+    .sport-card__name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 38px; font-weight: 900; text-transform: uppercase;
+      letter-spacing: -0.01em; line-height: 0.95; color: #fff;
+      margin-bottom: 8px;
+    }
+    .sport-card__desc {
+      font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .sport-card__cta {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #F5A623;
+      display: flex; align-items: center; gap: 6px;
+      transition: gap 0.2s;
+    }
+    .sport-card:hover .sport-card__cta { gap: 10px; }
+    .sport-card__gold-line {
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: #F5A623; transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .sport-card:hover .sport-card__gold-line { transform: scaleX(1); }
+
+    /* ALTITUDE STRIP */
+    .altitude-strip {
+      background: #141414; border-top: 1px solid rgba(245,166,35,0.1);
+      border-bottom: 1px solid rgba(245,166,35,0.1);
+      padding: 48px; text-align: center;
+    }
+    .altitude-strip p {
+      font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(245,166,35,0.5); margin-bottom: 8px;
+    }
+    .altitude-strip h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(28px, 3vw, 42px); font-weight: 900;
+      text-transform: uppercase; color: #fff; letter-spacing: -0.01em;
+    }
+    .altitude-strip h2 span { color: #F5A623; }
+
+    @media (max-width: 900px) {
+      .page-hero { padding: 120px 24px 60px; }
+      .sports-section { padding: 0 24px 80px; }
+      .sports-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .sports-grid { grid-template-columns: 1fr; }
+      .sport-card { aspect-ratio: 4/3; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" role="navigation">
+    <a href="../index.html" class="nav-logo">
+      <img src="../brand_assets/logo.png" alt="Valhalla Republic of Fitness" />
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link" style="color:#F5A623;">Deportes</a>
+      <a href="index.html#lesiones" class="nav-link">Lesiones</a>
+      <a href="index.html#rehabilitacion" class="nav-link">Rehabilitación</a>
+      <a href="../reserva/index.html" class="btn-primary" style="padding:10px 22px;font-size:13px;">Reserva tu lugar</a>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <p class="page-eyebrow">Alto rendimiento · Tu disciplina</p>
+    <h1 class="page-title">Tu deporte.<br><span>Tu cuerpo.</span><br>Tu nivel.</h1>
+    <p class="page-sub">Protocolos de lesiones, rehabilitación y entrenamiento diseñados para el deportista de alto nivel. Elige tu disciplina.</p>
+  </div>
+
+  <section class="sports-section">
+    <div class="sports-grid">
+
+      <a href="futbol.html" class="sport-card" aria-label="Ver Fútbol">
+        <div class="sport-card__gold-line"></div>
+        <img src="../assets/images/hero-futbol.jpg" alt="Fútbol" loading="lazy" />
+        <div class="sport-card__overlay"></div>
+        <div class="sport-card__content">
+          <span class="sport-card__tag">Fútbol</span>
+          <h2 class="sport-card__name">Fútbol</h2>
+          <p class="sport-card__desc">Esguinces, LCA, distensiones. Prevención y retorno al campo.</p>
+          <span class="sport-card__cta">Ver protocolos →</span>
+        </div>
+      </a>
+
+      <a href="voley.html" class="sport-card" aria-label="Ver Vóley">
+        <div class="sport-card__gold-line"></div>
+        <img src="../assets/images/hero-voley.jpg" alt="Vóley" loading="lazy" />
+        <div class="sport-card__overlay"></div>
+        <div class="sport-card__content">
+          <span class="sport-card__tag">Vóley</span>
+          <h2 class="sport-card__name">Vóley</h2>
+          <p class="sport-card__desc">Hombro, rodilla del saltador, tobillo. Cuida lo que más usas.</p>
+          <span class="sport-card__cta">Ver protocolos →</span>
+        </div>
+      </a>
+
+      <a href="basquet.html" class="sport-card" aria-label="Ver Básquetbol">
+        <div class="sport-card__gold-line"></div>
+        <img src="../assets/images/hero-basquet.jpg" alt="Básquetbol" loading="lazy" />
+        <div class="sport-card__overlay"></div>
+        <div class="sport-card__content">
+          <span class="sport-card__tag">Básquetbol</span>
+          <h2 class="sport-card__name">Básquet</h2>
+          <p class="sport-card__desc">Tobillo, rodilla, dedos. Explosividad sin romper tu cuerpo.</p>
+          <span class="sport-card__cta">Ver protocolos →</span>
+        </div>
+      </a>
+
+      <a href="natacion.html" class="sport-card" aria-label="Ver Natación">
+        <div class="sport-card__gold-line"></div>
+        <img src="../assets/images/hero-natacion.jpg" alt="Natación" loading="lazy" />
+        <div class="sport-card__overlay"></div>
+        <div class="sport-card__content">
+          <span class="sport-card__tag">Natación</span>
+          <h2 class="sport-card__name">Natación</h2>
+          <p class="sport-card__desc">Hombro del nadador, lumbar, rodilla del braza. Técnica y rehab.</p>
+          <span class="sport-card__cta">Ver protocolos →</span>
+        </div>
+      </a>
+
+      <a href="tenis.html" class="sport-card" aria-label="Ver Tenis">
+        <div class="sport-card__gold-line"></div>
+        <img src="../assets/images/hero-tenis.jpg" alt="Tenis" loading="lazy" />
+        <div class="sport-card__overlay"></div>
+        <div class="sport-card__content">
+          <span class="sport-card__tag">Tenis</span>
+          <h2 class="sport-card__name">Tenis</h2>
+          <p class="sport-card__desc">Epicondilitis, hombro, muñeca. Potencia sin lesionarte.</p>
+          <span class="sport-card__cta">Ver protocolos →</span>
+        </div>
+      </a>
+
+      <a href="atletismo.html" class="sport-card" aria-label="Ver Atletismo">
+        <div class="sport-card__gold-line"></div>
+        <img src="../assets/images/hero-atletismo.jpg" alt="Atletismo" loading="lazy" />
+        <div class="sport-card__overlay"></div>
+        <div class="sport-card__content">
+          <span class="sport-card__tag">Atletismo</span>
+          <h2 class="sport-card__name">Atletismo</h2>
+          <p class="sport-card__desc">Shin splints, fascitis, banda iliotibial. Corre más lejos.</p>
+          <span class="sport-card__cta">Ver protocolos →</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <div class="altitude-strip">
+    <p>Mentalidad de campeón</p>
+    <h2>Cada caída no significa el fracaso.<br><span>Levántate, respira y sigue dando lo mejor de ti hasta el último.</span></h2>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="../brand_assets/logo.png" alt="Valhalla Republic of Fitness" />
+        <p class="footer__tagline">Centro de alto rendimiento deportivo para atletas que quieren rendir más y vivir mejor.</p>
+      </div>
+      <div>
+        <p class="footer__heading">Deportes</p>
+        <ul class="footer__links">
+          <li><a href="futbol.html">Fútbol</a></li>
+          <li><a href="voley.html">Vóley</a></li>
+          <li><a href="basquet.html">Básquetbol</a></li>
+          <li><a href="natacion.html">Natación</a></li>
+          <li><a href="tenis.html">Tenis</a></li>
+          <li><a href="atletismo.html">Atletismo</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__heading">Centro</p>
+        <ul class="footer__links">
+          <li><a href="../reserva/index.html">Reserva tu lugar</a></li>
+          <li><a href="../index.html#servicios">Servicios</a></li>
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="../reserva/index.html">Boletín mensual</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 Valhalla Republic of Fitness.</p>
+      <p class="footer__est">Est. MMXXV</p>
+    </div>
+  </footer>
+
+</body>
+</html>
