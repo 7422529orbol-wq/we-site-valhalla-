@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fútbol — Lesiones, Rehab y Entrenamiento · Valhalla</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{gold:{DEFAULT:'#F5A623',dark:'#D4880A'},void:{DEFAULT:'#0A0A0A',elevated:'#141414',floating:'#1E1E1E'}},fontFamily:{display:['Barlow Condensed','Impact','sans-serif'],body:['Inter','sans-serif']}}}}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/valhalla.css" />
+  <style>
+    /* SPORT HERO */
+    .sport-hero{min-height:100vh;padding-top:72px;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;background:#0A0A0A;}
+    .sport-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 60%,rgba(245,166,35,0.07) 0%,transparent 55%);pointer-events:none;}
+    .sport-hero-left{display:flex;flex-direction:column;justify-content:center;padding:64px 48px 80px;position:relative;z-index:2;}
+    .sport-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:#F5A623;margin-bottom:24px;display:flex;align-items:center;gap:12px;}
+    .sport-eyebrow::before{content:'';display:block;width:28px;height:1px;background:#F5A623;}
+    .sport-headline{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(72px,8vw,128px);line-height:0.9;letter-spacing:-0.02em;text-transform:uppercase;color:#fff;margin-bottom:32px;}
+    .sport-headline span{color:#F5A623;}
+    .sport-sub{font-size:16px;color:rgba(255,255,255,0.6);line-height:1.7;max-width:380px;margin-bottom:40px;}
+    .sport-nav-pills{display:flex;gap:8px;flex-wrap:wrap;}
+    .pill{padding:10px 20px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;border:1px solid rgba(245,166,35,0.3);color:rgba(255,255,255,0.6);transition:all 0.2s;}
+    .pill:hover{border-color:#F5A623;color:#F5A623;}
+    /* altitude marker */
+    .altitude-marker{position:absolute;left:48px;bottom:48px;display:flex;align-items:baseline;gap:8px;}
+    .altitude-marker__num{font-family:'Barlow Condensed',sans-serif;font-size:44px;font-weight:900;color:rgba(255,255,255,0.07);line-height:1;}
+    .altitude-marker__unit{font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.12);}
+    /* photo collage */
+    .sport-hero-right{position:relative;overflow:hidden;}
+    .sport-hero-right::after{content:'';position:absolute;left:0;top:0;width:40%;height:100%;background:linear-gradient(to right,#0A0A0A,transparent);z-index:2;pointer-events:none;}
+    .photo-collage{position:absolute;inset:0;padding:80px 40px 40px;}
+    .photo-frame{position:absolute;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.7),0 4px 16px rgba(245,166,35,0.06);}
+    .photo-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+    .photo-frame--main{top:72px;left:8%;width:62%;aspect-ratio:4/5;transform:rotate(-2deg);z-index:3;}
+    .photo-frame--secondary{top:24%;right:4%;width:44%;aspect-ratio:3/4;transform:rotate(3.5deg);z-index:2;}
+    .photo-frame--accent{bottom:10%;left:22%;width:40%;aspect-ratio:16/9;transform:rotate(1deg);z-index:4;}
+
+    /* SECTIONS */
+    .sport-section{padding:100px 48px;max-width:1280px;margin:0 auto;}
+    .section-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#F5A623;margin-bottom:16px;}
+    .section-heading{font-family:'Barlow Condensed',sans-serif;font-size:clamp(42px,4vw,64px);font-weight:900;text-transform:uppercase;letter-spacing:-0.02em;line-height:0.95;color:#fff;margin-bottom:56px;}
+    .injury-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:48px;}
+    .injury-card-x{background:#141414;border-left:3px solid #F5A623;padding:28px 28px 24px;}
+    .injury-card-x__name{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:6px;text-transform:uppercase;letter-spacing:-0.01em;}
+    .injury-card-x__cause{font-size:13px;color:rgba(245,166,35,0.7);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;}
+    .injury-card-x__desc{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.6;}
+    .stat-bar{background:#141414;border-top:2px solid #F5A623;padding:32px 40px;display:flex;align-items:baseline;gap:20px;}
+    .stat-bar__num{font-family:'Barlow Condensed',sans-serif;font-size:72px;font-weight:900;color:#F5A623;line-height:1;}
+    .stat-bar__text{font-size:15px;color:rgba(255,255,255,0.5);line-height:1.6;max-width:300px;}
+
+    /* REHAB */
+    .rehab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+    .rehab-card{background:#141414;padding:36px 28px;}
+    .rehab-card__num{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:900;color:rgba(245,166,35,0.18);line-height:1;margin-bottom:16px;}
+    .rehab-card__title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;color:#fff;margin-bottom:12px;border-bottom:1px solid rgba(245,166,35,0.15);padding-bottom:12px;}
+    .rehab-card__duration{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#F5A623;margin-bottom:16px;}
+    .rehab-steps{list-style:none;padding:0;}
+    .rehab-steps li{font-size:14px;color:rgba(255,255,255,0.6);padding:9px 0 9px 22px;position:relative;border-bottom:1px solid rgba(255,255,255,0.04);line-height:1.5;}
+    .rehab-steps li::before{content:'→';position:absolute;left:0;color:#F5A623;font-weight:700;}
+
+    /* TRAINING */
+    .training-section{background:#141414;border-top:1px solid rgba(245,166,35,0.08);}
+    .training-inner{padding:100px 48px;max-width:1280px;margin:0 auto;}
+    .training-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:56px;}
+    .training-card{background:#0A0A0A;padding:32px 24px;border-top:2px solid transparent;transition:border-color 0.25s;}
+    .training-card:hover{border-top-color:#F5A623;}
+    .training-card__day{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,166,35,0.5);margin-bottom:16px;}
+    .training-card__type{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;text-transform:uppercase;color:#fff;margin-bottom:10px;line-height:1.1;}
+    .training-card__detail{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.6;}
+
+    /* CTA */
+    .cta-sport{background:#F5A623;padding:100px 48px;text-align:center;position:relative;overflow:hidden;}
+    .cta-sport::before{content:'FÚTBOL';position:absolute;font-family:'Barlow Condensed',sans-serif;font-size:28vw;font-weight:900;color:rgba(0,0,0,0.06);left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;user-select:none;}
+    .cta-sport__inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:80px;align-items:center;max-width:1000px;margin:0 auto;}
+    .cta-sport__label{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,0,0,0.45);margin-bottom:12px;}
+    .cta-sport__title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(48px,5vw,80px);font-weight:900;text-transform:uppercase;line-height:0.92;letter-spacing:-0.02em;color:#000;margin-bottom:16px;}
+    .cta-sport__price{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;color:rgba(0,0,0,0.55);margin-bottom:28px;}
+    .cta-sport__price strong{color:#000;font-size:28px;}
+    .cta-sport__sub{font-size:15px;color:rgba(0,0,0,0.55);max-width:360px;line-height:1.6;margin-bottom:32px;}
+    .btn-cta-dark{display:inline-flex;align-items:center;gap:8px;padding:16px 40px;background:#000;color:#F5A623;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;transition:background 0.2s;}
+    .btn-cta-dark:hover{background:#111;}
+    /* QR */
+    .qr-box{background:#000;padding:28px;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:180px;}
+    .qr-box__label{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:rgba(245,166,35,0.6);text-align:center;}
+
+    /* RECOVERY */
+    .recovery-section{background:#0A0A0A;border-top:1px solid rgba(245,166,35,0.08);}
+    .recovery-inner{padding:100px 48px;max-width:1280px;margin:0 auto;}
+    .recovery-split{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:56px;}
+    .recovery-col{background:#141414;padding:40px 36px;}
+    .recovery-col--pre{border-top:3px solid rgba(245,166,35,0.4);}
+    .recovery-col--post{border-top:3px solid #F5A623;}
+    .recovery-col__label{font:700 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#F5A623;margin-bottom:12px;}
+    .recovery-col__title{font:900 28px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff;margin-bottom:28px;}
+    .recovery-timeline{list-style:none;padding:0;}
+    .recovery-timeline li{display:grid;grid-template-columns:80px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+    .recovery-timeline__time{font:700 11px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#F5A623;padding-top:2px;}
+    .recovery-timeline__action{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.5;}
+    .recovery-timeline__action strong{color:#fff;display:block;font-weight:600;margin-bottom:2px;}
+    .altitude-note{background:rgba(245,166,35,0.06);border-left:2px solid #F5A623;padding:16px 20px;margin-top:32px;font-size:13px;color:rgba(255,255,255,0.5);line-height:1.6;}
+    .altitude-note strong{color:#F5A623;}
+    /* NUTRITION */
+    .nutrition-section{background:#141414;border-top:1px solid rgba(245,166,35,0.08);}
+    .nutrition-inner{padding:100px 48px;max-width:1280px;margin:0 auto;}
+    .nutrition-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:56px;}
+    .nutrition-col{background:#0A0A0A;padding:36px 28px;}
+    .nutrition-col__phase{font:700 10px/1 'Barlow Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(245,166,35,0.5);margin-bottom:10px;}
+    .nutrition-col__title{font:900 22px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff;margin-bottom:20px;border-bottom:1px solid rgba(245,166,35,0.12);padding-bottom:16px;}
+    .nutrition-items{list-style:none;padding:0;}
+    .nutrition-items li{font-size:14px;color:rgba(255,255,255,0.6);padding:9px 0 9px 22px;position:relative;border-bottom:1px solid rgba(255,255,255,0.04);line-height:1.5;}
+    .nutrition-items li::before{content:'→';position:absolute;left:0;color:#F5A623;font-weight:700;}
+    .nutrition-items .amount{color:#F5A623;font-weight:600;}
+    .bolivian-foods{margin-top:48px;padding:36px;background:#0A0A0A;border:1px solid rgba(245,166,35,0.1);}
+    .bolivian-foods__title{font:700 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#F5A623;margin-bottom:20px;}
+    .bolivian-foods__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+    .bolivian-food-item{background:#141414;padding:16px;}
+    .bolivian-food-item__name{font:700 16px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff;margin-bottom:6px;}
+    .bolivian-food-item__role{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.5;}
+
+    @media(max-width:900px){
+      .sport-hero{grid-template-columns:1fr;min-height:auto;}
+      .sport-hero-right{height:55vw;}
+      .sport-hero-left{padding:40px 24px 48px;}
+      .sport-section{padding:64px 24px;}
+      .injury-grid{grid-template-columns:1fr;}
+      .rehab-grid{grid-template-columns:1fr;}
+      .training-inner{padding:64px 24px;}
+      .training-grid{grid-template-columns:1fr 1fr;}
+      .cta-sport{padding:64px 24px;}
+      .cta-sport__inner{grid-template-columns:1fr;}
+    }
+    @media(max-width:480px){.training-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="../index.html" class="nav-logo"><img src="../brand_assets/logo.png" alt="Valhalla" /></a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Deportes</a>
+      <a href="#lesiones" class="nav-link">Lesiones</a>
+      <a href="#rehabilitacion" class="nav-link">Rehabilitación</a>
+      <a href="../reserva/index.html" class="btn-primary" style="padding:10px 22px;font-size:13px;">Reserva tu lugar</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="sport-hero">
+    <div class="sport-hero-left">
+      <p class="sport-eyebrow">Fútbol · Alto Rendimiento</p>
+      <h1 class="sport-headline">Fút-<br>bol<br><span>al límite</span></h1>
+      <p class="sport-sub">Lesiones comunes, protocolos de rehabilitación y entrenamiento específico para el futbolista que quiere rendir más y mantenerse en el juego.</p>
+      <div class="sport-nav-pills">
+        <a href="#lesiones" class="pill">Lesiones ↓</a>
+        <a href="#rehabilitacion" class="pill">Rehabilitación ↓</a>
+        <a href="#entrenamientos" class="pill">Entrenamiento ↓</a>
+        <a href="#recuperacion" class="pill">Recuperación ↓</a>
+        <a href="#nutricion" class="pill">Nutrición ↓</a>
+      </div>
+    </div>
+    <div class="sport-hero-right" aria-hidden="true">
+      <div class="photo-collage">
+        <div class="photo-frame photo-frame--main"><img src="../assets/images/hero-futbol.jpg" alt="Fútbol" /></div>
+        <div class="photo-frame photo-frame--secondary"><img src="../assets/images/rehab-futbol.jpg" alt="Fútbol" /></div>
+        <div class="photo-frame photo-frame--accent"><img src="../assets/images/rehab-futbol.jpg" alt="Rehabilitación fútbol" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LESIONES -->
+  <section class="sport-section" id="lesiones">
+    <p class="section-eyebrow">Lesiones comunes</p>
+    <h2 class="section-heading">Cuida para<br>no lesionarte</h2>
+    <div class="injury-grid">
+      <div class="injury-card-x">
+        <div class="injury-card-x__name">Esguince de tobillo</div>
+        <div class="injury-card-x__cause">Causa principal</div>
+        <div class="injury-card-x__desc">Cambios de dirección bruscos, terrenos irregulares o aterrizajes mal controlados. La lesión más frecuente del fútbol.</div>
+      </div>
+      <div class="injury-card-x">
+        <div class="injury-card-x__name">Lesión de LCA</div>
+        <div class="injury-card-x__cause">Ligamento cruzado anterior</div>
+        <div class="injury-card-x__desc">Rotaciones de rodilla con pie fijo en el suelo. Común en frenadas repentinas y pivotes. Requiere rehabilitación de 6-9 meses.</div>
+      </div>
+      <div class="injury-card-x">
+        <div class="injury-card-x__name">Distensión isquiotibial</div>
+        <div class="injury-card-x__cause">Muslo posterior</div>
+        <div class="injury-card-x__desc">Sprint máximo sin calentamiento adecuado o fatiga acumulada. Dolor agudo en la parte posterior del muslo al correr.</div>
+      </div>
+      <div class="injury-card-x">
+        <div class="injury-card-x__name">Tendinitis rotuliana</div>
+        <div class="injury-card-x__cause">Rodilla del saltador</div>
+        <div class="injury-card-x__desc">Sobrecarga del tendón rotuliano por saltos y arranques repetitivos. Dolor crónico bajo la rótula que empeora con el esfuerzo.</div>
+      </div>
+    </div>
+    <div class="stat-bar">
+      <div class="stat-bar__num">70%</div>
+      <div class="stat-bar__text">de las lesiones en fútbol son en extremidades inferiores. La mayoría son prevenibles con trabajo de fuerza y propiocepción.</div>
+    </div>
+  </section>
+
+  <!-- REHAB -->
+  <section style="background:#141414;border-top:1px solid rgba(245,166,35,0.08);" id="rehabilitacion">
+    <div class="sport-section" style="padding-top:100px;padding-bottom:100px;">
+      <p class="section-eyebrow">Protocolos de rehabilitación</p>
+      <h2 class="section-heading">Recupera tu nivel<br>en 2-3 semanas</h2>
+      <div class="rehab-grid">
+        <div class="rehab-card">
+          <div class="rehab-card__num">01</div>
+          <div class="rehab-card__title">Protocolo RICE</div>
+          <div class="rehab-card__duration">Fase aguda · 48-72 horas</div>
+          <ul class="rehab-steps">
+            <li>Reposo inmediato — detener la actividad</li>
+            <li>Hielo 20 min cada 2 horas</li>
+            <li>Compresión con vendaje elástico</li>
+            <li>Elevación de la extremidad afectada</li>
+            <li>Evaluación médica en las primeras 24h</li>
+          </ul>
+        </div>
+        <div class="rehab-card">
+          <div class="rehab-card__num">02</div>
+          <div class="rehab-card__title">Fortalecimiento propioceptivo</div>
+          <div class="rehab-card__duration">Fase media · semana 2-6</div>
+          <ul class="rehab-steps">
+            <li>Ejercicios de equilibrio en una pierna</li>
+            <li>Sentadillas unilaterales con control</li>
+            <li>Bandas elásticas: inversión y eversión de tobillo</li>
+            <li>Plataforma inestable progresiva</li>
+            <li>Trabajo excéntrico de isquiotibiales</li>
+          </ul>
+        </div>
+        <div class="rehab-card">
+          <div class="rehab-card__num">03</div>
+          <div class="rehab-card__title">Retorno al campo</div>
+          <div class="rehab-card__duration">Fase final · semana 6-12</div>
+          <ul class="rehab-steps">
+            <li>Trote en línea recta sin dolor</li>
+            <li>Cambios de dirección progresivos</li>
+            <li>Sprints al 60%, 80%, 100%</li>
+            <li>Participación en entrenamiento con equipo</li>
+            <li>Juego competitivo con monitoreo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTRENAMIENTOS -->
+  <section class="training-section" id="entrenamientos">
+    <div class="training-inner">
+      <p class="section-eyebrow">Plan de entrenamiento</p>
+      <h2 class="section-heading">Semana tipo<br>del futbolista<br><span style="color:#F5A623;">de alto nivel</span></h2>
+      <div class="training-grid">
+        <div class="training-card">
+          <div class="training-card__day">Lunes</div>
+          <div class="training-card__type">Fuerza funcional</div>
+          <div class="training-card__detail">Sentadillas, peso muerto, hip thrust. Base para soportar el volumen de la semana.</div>
+        </div>
+        <div class="training-card">
+          <div class="training-card__day">Miércoles</div>
+          <div class="training-card__type">Velocidad y agilidad</div>
+          <div class="training-card__detail">Sprints cortos, escalera de agilidad, cambios de dirección a intensidad máxima.</div>
+        </div>
+        <div class="training-card">
+          <div class="training-card__day">Viernes</div>
+          <div class="training-card__type">Resistencia aeróbica</div>
+          <div class="training-card__detail">Intervalos 4×4 min a 90% FCmax. Entrena tu motor aeróbico para dominar los 90 minutos.</div>
+        </div>
+        <div class="training-card">
+          <div class="training-card__day">Sábado</div>
+          <div class="training-card__type">Técnica específica</div>
+          <div class="training-card__detail">Trabajo con balón: pase, regate, remate. Integración de la condición física con el juego.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECUPERACIÓN -->
+  <section class="recovery-section" id="recuperacion">
+    <div class="recovery-inner">
+      <p class="section-eyebrow">Recuperación</p>
+      <h2 class="section-heading">Aprende a descansar<br>como un verdadero<br>deportista</h2>
+      <div class="recovery-split">
+        <div class="recovery-col recovery-col--pre">
+          <p class="recovery-col__label">Pre-partido</p>
+          <h3 class="recovery-col__title">Cómo llegar<br>al 100%</h3>
+          <ul class="recovery-timeline">
+            <li>
+              <span class="recovery-timeline__time">48h antes</span>
+              <span class="recovery-timeline__action"><strong>Reducir carga al 50%</strong>Solo técnica ligera 30 min. Sin alcohol. Dormir 8-9 horas.</span>
+            </li>
+            <li>
+              <span class="recovery-timeline__time">24h antes</span>
+              <span class="recovery-timeline__action"><strong>Movilidad completa</strong>Tobillo, rodilla y cadera 25 min. Hidratación 3L. Dormir 9 horas mínimo.</span>
+            </li>
+            <li>
+              <span class="recovery-timeline__time">90 min antes</span>
+              <span class="recovery-timeline__action"><strong>Activación neuromuscular</strong>Trote suave 15 min + sprints progresivos 60% → 80% → 95%.</span>
+            </li>
+            <li>
+              <span class="recovery-timeline__time">30 min antes</span>
+              <span class="recovery-timeline__action"><strong>Calentamiento dinámico</strong>Estiramiento dinámico isquios, cuádriceps, gemelos. Saltos controlados.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="recovery-col recovery-col--post">
+          <p class="recovery-col__label">Post-partido</p>
+          <h3 class="recovery-col__title">Vuelve más<br>fuerte mañana</h3>
+          <ul class="recovery-timeline">
+            <li>
+              <span class="recovery-timeline__time">0-10 min</span>
+              <span class="recovery-timeline__action"><strong>Trote de descarga</strong>Trote suave 8-10 min a 50% FCmáx. Mantener flujo sanguíneo.</span>
+            </li>
+            <li>
+              <span class="recovery-timeline__time">10-30 min</span>
+              <span class="recovery-timeline__action"><strong>Estiramiento estático</strong>Isquiotibiales, cuádriceps, gemelos, glúteos. 20-30 seg por grupo × 2.</span>
+            </li>
+            <li>
+              <span class="recovery-timeline__time">1-2 horas</span>
+              <span class="recovery-timeline__action"><strong>Baño de contraste</strong>4 min caliente (40°C) + 1 min frío (10°C) × 4 ciclos. Reduce inflamación muscular.</span>
+            </li>
+            <li>
+              <span class="recovery-timeline__time">24-48h</span>
+              <span class="recovery-timeline__action"><strong>Reposo activo</strong>Día 1: solo caminata. Día 2: técnica suave sin sprints ni saltos explosivos.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="altitude-note">
+        <strong>"El éxito no es un accidente.</strong> Es trabajo duro, perseverancia, aprendizaje, sacrificio y, sobre todo, amor por lo que haces." — Pelé
+      </div>
+    </div>
+  </section>
+
+  <!-- NUTRICIÓN -->
+  <section class="nutrition-section" id="nutricion">
+    <div class="nutrition-inner">
+      <p class="section-eyebrow">Nutrición deportiva</p>
+      <h2 class="section-heading">Aliméntate como<br><span style="color:#F5A623;">un gran deportista</span></h2>
+      <div class="nutrition-grid">
+        <div class="nutrition-col">
+          <p class="nutrition-col__phase">Antes del partido</p>
+          <h3 class="nutrition-col__title">Carga de<br>energía</h3>
+          <ul class="nutrition-items">
+            <li><strong>3-4h antes:</strong> 250g arroz blanco + 180g pollo + 150g papa (<span class="amount">~210g CHO, 70g proteína</span>)</li>
+            <li><strong>1h antes:</strong> 1 plátano mediano (<span class="amount">27g CHO</span>) + 250ml agua</li>
+            <li><strong>Evitar:</strong> Fibra alta, grasas, lácteos, comida nueva</li>
+            <li><strong>Hidratación:</strong> <span class="amount">500ml</span> en las 2h previas</li>
+          </ul>
+        </div>
+        <div class="nutrition-col">
+          <p class="nutrition-col__phase">Durante el partido</p>
+          <h3 class="nutrition-col__title">Mantén el<br>motor activo</h3>
+          <ul class="nutrition-items">
+            <li>Beber <span class="amount">150-250ml</span> cada 15 minutos en los descansos</li>
+            <li>Bebida isotónica o maracuyá diluido 1:1 con agua + pizca de sal</li>
+            <li>Plátano en el entretiempo si el partido supera 75 min</li>
+            <li>Nunca esperar a tener sed — cuando sientes sed ya vas tarde</li>
+          </ul>
+        </div>
+        <div class="nutrition-col">
+          <p class="nutrition-col__phase">Después del partido</p>
+          <h3 class="nutrition-col__title">Recarga y<br>repara</h3>
+          <ul class="nutrition-items">
+            <li><strong>0-30 min (ventana anabólica):</strong> <span class="amount">70-84g CHO + 20g proteína</span> — quinua + huevos o plátano + leche</li>
+            <li><strong>2-3 horas después:</strong> Comida completa — arroz + pollo + vegetales</li>
+            <li><strong>Rehidratación:</strong> <span class="amount">480-720ml</span> por cada kg de peso perdido</li>
+            <li><strong>Electrolitos:</strong> 0.5-0.7g sodio/litro en bebidas post-partido</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bolivian-foods">
+        <p class="bolivian-foods__title">Alimentos de alto rendimiento</p>
+        <div class="bolivian-foods__grid">
+          <div class="bolivian-food-item">
+            <div class="bolivian-food-item__name">Papa</div>
+            <div class="bolivian-food-item__role">60g CHO por 350g. Energía limpia pre-partido. Potasio para evitar calambres en el campo.</div>
+          </div>
+          <div class="bolivian-food-item">
+            <div class="bolivian-food-item__name">Quinua</div>
+            <div class="bolivian-food-item__role">21g proteína por 150g. Todos los aminoácidos esenciales. Ideal en ventana post-partido.</div>
+          </div>
+          <div class="bolivian-food-item">
+            <div class="bolivian-food-item__name">Maracuyá</div>
+            <div class="bolivian-food-item__role">Isotónica natural diluida. Potasio + vitamina C. Reemplaza bebidas deportivas durante el partido.</div>
+          </div>
+          <div class="bolivian-food-item">
+            <div class="bolivian-food-item__name">Chuño</div>
+            <div class="bolivian-food-item__role">54g CHO por 70g. Digestión rápida y suave. Snack pre-partido cuando falta tiempo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-sport">
+    <div class="cta-sport__inner">
+      <div>
+        <p class="cta-sport__label">Boletín mensual · Valhalla</p>
+        <h2 class="cta-sport__title">Protocolos<br>completos.<br>Sin filtros.</h2>
+        <p class="cta-sport__price">Por solo <strong>Bs. 39</strong> / mes</p>
+        <p class="cta-sport__sub">Videos de rehabilitación, planes de entrenamiento y seguimiento mensual para atletas de alto nivel.</p>
+        <!-- REEMPLAZAR href con link de pago QR Bolivia real -->
+        <a href="#" class="btn-cta-dark">Acceder por Bs. 39 →</a>
+      </div>
+      <div class="qr-box">
+        <!-- QR placeholder SVG -->
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="120" fill="#0A0A0A"/>
+          <rect x="8" y="8" width="44" height="44" fill="none" stroke="#F5A623" stroke-width="3"/>
+          <rect x="16" y="16" width="28" height="28" fill="#F5A623"/>
+          <rect x="68" y="8" width="44" height="44" fill="none" stroke="#F5A623" stroke-width="3"/>
+          <rect x="76" y="16" width="28" height="28" fill="#F5A623"/>
+          <rect x="8" y="68" width="44" height="44" fill="none" stroke="#F5A623" stroke-width="3"/>
+          <rect x="16" y="76" width="28" height="28" fill="#F5A623"/>
+          <rect x="68" y="68" width="8" height="8" fill="#F5A623"/>
+          <rect x="84" y="68" width="8" height="8" fill="#F5A623"/>
+          <rect x="100" y="68" width="12" height="8" fill="#F5A623"/>
+          <rect x="68" y="84" width="12" height="8" fill="#F5A623"/>
+          <rect x="88" y="84" width="8" height="8" fill="#F5A623"/>
+          <rect x="68" y="100" width="8" height="12" fill="#F5A623"/>
+          <rect x="84" y="96" width="28" height="8" fill="#F5A623"/>
+        </svg>
+        <p class="qr-box__label">Escanea para<br>acceder · Bs. 39</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="../brand_assets/logo.png" alt="Valhalla Republic of Fitness" />
+        <p class="footer__tagline">Centro de alto rendimiento deportivo para atletas que quieren rendir más y vivir mejor.</p>
+      </div>
+      <div>
+        <p class="footer__heading">Deportes</p>
+        <ul class="footer__links">
+          <li><a href="futbol.html" style="color:#F5A623;">Fútbol</a></li>
+          <li><a href="voley.html">Vóley</a></li>
+          <li><a href="basquet.html">Básquetbol</a></li>
+          <li><a href="natacion.html">Natación</a></li>
+          <li><a href="tenis.html">Tenis</a></li>
+          <li><a href="atletismo.html">Atletismo</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__heading">Centro</p>
+        <ul class="footer__links">
+          <li><a href="../reserva/index.html">Reserva tu lugar</a></li>
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="../reserva/index.html">Boletín mensual</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">© 2025 Valhalla Republic of Fitness.</p>
+      <p class="footer__est">Est. MMXXV</p>
+    </div>
+  </footer>
+
+</body>
+</html>
